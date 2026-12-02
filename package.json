@@ -1,0 +1,32 @@
+{
+  "name": "riade",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Riadé — prototype frontend de réservation de riads et maisons d'hôtes au Maroc",
+  "scripts": {
+    "images": "node scripts/generate-image-manifest.mjs",
+    "predev": "npm run images",
+    "dev": "vite",
+    "prebuild": "npm run images",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/dm-sans": "^5.3.0",
+    "@fontsource/montserrat": "^5.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.26.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.2"
+  }
+}
