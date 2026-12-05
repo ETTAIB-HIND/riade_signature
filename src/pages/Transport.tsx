@@ -28,7 +28,7 @@ const SERVICES: ServiceInfo[] = [
     Icon: PlaneIcon,
   },
   {
-    id: 'driver',
+    id:'private_driver',
     title: 'Chauffeur privé',
     text: "Un véhicule et un chauffeur à votre disposition pour la journée, pour aller où vous voulez, à votre rythme.",
     detail: 'À la journée · véhicule climatisé',
@@ -138,18 +138,28 @@ export default function Transport() {
   }
 
   const serviceTitle = (id: TransportService) => SERVICES.find((s) => s.id === id)?.title ?? ''
+  const heroImage = imageIfPresent('images/transport/hero.jpg')
 
   return (
     <>
-      <section className="page-banner">
-        <div className="container">
-          <p className="eyebrow eyebrow--light">Transport</p>
-          <h1>Arriver, circuler, explorer, sans y penser.</h1>
-          <p className="page-banner__lead">
-            Des chauffeurs de confiance pour vos transferts et vos excursions, coordonnés avec votre maison d'accueil.
-          </p>
-        </div>
-      </section>
+      <section className="page-banner page-banner--media">
+  <img
+    className="page-banner__media"
+    src="/images/transport/hero.jpg"
+    alt="Transport"
+  />
+  <div className="container">
+    <p className="eyebrow eyebrow--light">Transport</p>
+    <h1>Arriver, circuler, explorer, sans y penser.</h1>
+<p className="page-banner__lead">
+      Des chauffeurs de confiance pour vos transferts et vos excursions, coordonnés avec votre maison d'accueil.
+    </p>
+  </div>
+</section>
+      <section
+       className="page-banner page-banner--photo"
+      style={heroImage ? { backgroundImage: `url(${heroImage})` } : undefined}
+       ></section>
 
       <section className="section">
         <div className="container">

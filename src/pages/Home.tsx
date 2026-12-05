@@ -10,8 +10,7 @@ import { destinations } from '../data/destinations'
 import { properties } from '../data/properties'
 import type { Property } from '../types'
 
-const FEATURED_IDS = ['yasmina', 'sahrai', 'ocean']
-
+const FEATURED_IDS = ['yasmina', 'bluepearl', 'dunecamp']
 /** How long each hero scene stays on screen (milliseconds). */
 const HERO_DURATION = 7000
 

@@ -1,5 +1,11 @@
 // Fichier généré par scripts/generate-image-manifest.mjs — ne pas modifier à la main.
 export const IMAGE_MANIFEST: string[] = [
+  "images/Agadir.jpg",
+  "images/Dakhla.jpg",
+  "images/Ouarzazate.jpg",
+  "images/Rabat.jpg",
+  "images/Tanger.jpg",
+  "images/Taroudant.jpg",
   "images/casablanca-destination.jpg",
   "images/casablanca.jpg",
   "images/chefchaouen-destination.jpg",
@@ -33,5 +39,10 @@ export const IMAGE_MANIFEST: string[] = [
   "images/properties/yasmina/salon.jpg",
   "images/properties/yasmina/terrasse.jpg",
   "images/sahrai.jpg",
-  "images/yasmina.jpg"
+  "images/yasmina.jpg",
+  "images/transport/hero.jpg",
+  "images/transport/airport.jpg",
+  "images/transport/excursion.jpg",
+  "images/transport/intercity.jpg",
+  "images/transport/private_driver.jpg"
 ]
