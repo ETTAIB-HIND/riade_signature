@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { buttonClass } from '../components/Button'
 import { CoffeeIcon, ShieldIcon, SparkleIcon } from '../components/Icons'
 import PropertyCard from '../components/PropertyCard'
 import SearchBar from '../components/SearchBar'
@@ -9,6 +8,7 @@ import { useCurrency } from '../context/CurrencyContext'
 import { destinations } from '../data/destinations'
 import { properties } from '../data/properties'
 import type { Property } from '../types'
+import { plural } from '../utils/format'
 
 const FEATURED_IDS = ['yasmina', 'bluepearl', 'dunecamp']
 /** How long each hero scene stays on screen (milliseconds). */
@@ -28,7 +28,7 @@ const BENEFITS = [
   {
     Icon: SparkleIcon,
     title: 'Une vraie sélection',
-    text: "Treize maisons seulement, visitées et choisies une à une pour leur caractère et la qualité de leur accueil.",
+    text: "Sept maisons seulement, visitées et choisies une à une pour leur caractère et la qualité de leur accueil.",
   },
 ]
 
@@ -219,137 +219,124 @@ export default function Home() {
         <SearchBar />
       </div>
 
-      <section className="section" id="avantages">
-        <div className="container">
-          <div className="benefits">
-            {BENEFITS.map(({ Icon, title, text }) => (
-              <div className="benefit" key={title}>
-                <span className="icon-box">
-                  <Icon size={22} />
-                </span>
-                <h3>{title}</h3>
-                <p>{text}</p>
+      <div className="mx">
+        <section className="mx-sec">
+          <div className="mx-wrap mx-intro__grid">
+            <div>
+              <p className="mx-eyebrow">Riadé · Maroc</p>
+              <h2 className="mx-h2">Votre voyage commence par un peu de curiosité.</h2>
+            </div>
+            <div>
+              <p className="mx-lead">
+                Des maisons choisies une à une, pour leur caractère, leur lumière et la qualité de leur accueil. Réservez en direct, sans intermédiaire.
+              </p>
+              <dl className="mx-stats">
+                <div><dt>{properties.length}</dt><dd>Maisons</dd></div>
+                <div><dt>{destinations.length}</dt><dd>Destinations</dd></div>
+                <div><dt>24/7</dt><dd>Assistance</dd></div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-sec mx-sec--tint">
+          <div className="mx-wrap">
+            <header className="mx-head">
+              <div>
+                <p className="mx-eyebrow">Destinations</p>
+                <h2 className="mx-h2">Explorer par ville.</h2>
               </div>
-            ))}
+              <Link to="/destinations" className="mx-link">Toutes les destinations →</Link>
+            </header>
+            <div className="mx-tiles">
+              {destinations.map((d) => {
+                const houses = properties.filter((p) => p.destinationId === d.id)
+                const from = houses.length ? Math.min(...houses.map((p) => p.minPrice)) : null
+                return (
+                  <Link key={d.id} to={`/destinations/${d.id}`} className="mx-tile">
+                    <img src={`/images/${d.id}-destination.jpg`} alt={d.name} loading="lazy" />
+                    <div className="mx-tile__body">
+                      <span className="mx-tile__tag">{d.tagline}</span>
+                      <h3>{d.name}</h3>
+                      <div className="mx-tile__meta">
+                        <span>{plural(houses.length, 'maison')}</span>
+                        {from !== null && <span>Dès {format(from)}</span>}
+                      </div>
+                    </div>
+                  </Link>
+                )
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="section section--muted">
-        <div className="container">
-          <header className="section__head">
-            <p className="eyebrow">Destinations</p>
-            <h2>Six villes, six manières d'habiter le Maroc</h2>
-          </header>
-
-          <div className="dest-tiles">
-            {destinations.map((d) => {
-              const houses = properties.filter((p) => p.destinationId === d.id)
-              const img = ['essaouira', 'merzouga'].includes(d.id)
-                ? `${d.id}-destination`
-                : d.id
-              const shown = houses.slice(0, 2)
-              const extra = houses.length - shown.length
-
-              return (
-                <Link
-                  key={d.id}
-                  to={`/destinations/${d.id}`}
-                  className="dest-tile"
-                >
-                  <div className="dest-tile__image">
-                    <img src={`/images/${img}.jpg`} alt={d.name} />
-                  </div>
-
-                  <div className="dest-tile__head">
-                    <h3>{d.name}</h3>
-                    <span className="dest-tile__arrow" aria-hidden="true">
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M3 8h10M9 4l4 4-4 4" />
-                      </svg>
-                    </span>
-                  </div>
-
-                  <div className="dest-tile__chips">
-                    {shown.map((p) => (
-                      <span className="dest-tile__chip" key={p.id}>
-                        {p.name}
-                      </span>
-                    ))}
-
-                    {extra > 0 && (
-                      <span className="dest-tile__chip dest-tile__chip--more">
-                        +{extra}
-                      </span>
-                    )}
-                  </div>
-                </Link>
-              )
-            })}
+        <section className="mx-sec">
+          <div className="mx-wrap">
+            <header className="mx-head">
+              <div>
+                <p className="mx-eyebrow">Sélection</p>
+                <h2 className="mx-h2">Séjournez quelque part de remarquable.</h2>
+              </div>
+              <Link to="/destinations" className="mx-link">Toutes les maisons →</Link>
+            </header>
+            <div className="mx-cards">
+              {featured.map((p) => (
+                <PropertyCard key={p.id} property={p} />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="section">
-        <div className="container">
-          <header className="section__head">
-            <p className="eyebrow">Sélection</p>
-            <h2>Trois maisons pour commencer</h2>
-          </header>
-
-          <div className="grid grid--3">
-            {featured.map((p) => (
-              <PropertyCard key={p.id} property={p} />
-            ))}
+        <section className="mx-sec mx-sec--dark" id="avantages">
+          <div className="mx-wrap">
+            <header className="mx-head">
+              <div>
+                <p className="mx-eyebrow">Pourquoi Riadé</p>
+                <h2 className="mx-h2">Réserver en toute simplicité.</h2>
+              </div>
+            </header>
+            <div className="mx-rows">
+              {BENEFITS.map(({ title, text }, i) => (
+                <div className="mx-row" key={title}>
+                  <span className="mx-row__n">0{i + 1}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                  <span />
+                </div>
+              ))}
+            </div>
           </div>
+        </section>
 
-          <div className="section__more">
-            <Link to="/destinations" className="link-arrow">
-              Voir toutes les maisons →
-            </Link>
+        <section className="mx-sec" id="experiences">
+          <div className="mx-wrap">
+            <header className="mx-head">
+              <div>
+                <p className="mx-eyebrow">Expériences</p>
+                <h2 className="mx-h2">Prolonger le séjour, à table et au hammam.</h2>
+              </div>
+            </header>
+            <div className="mx-rows">
+              {experiences.map((e, i) => (
+                <article className="mx-row" key={e.title}>
+                  <span className="mx-row__n">0{i + 1}</span>
+                  <h3>{e.title}</h3>
+                  <p>{e.text}</p>
+                  <p className="mx-row__price">{e.price}</p>
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="section section--muted" id="experiences">
-        <div className="container">
-          <header className="section__head">
-            <p className="eyebrow">Expériences</p>
-            <h2>Prolonger le séjour, à table et au hammam</h2>
-          </header>
-
-          <div className="grid grid--4">
-            {experiences.map((e) => (
-              <article className="experience" key={e.title}>
-                <h3>{e.title}</h3>
-                <p>{e.text}</p>
-                <p className="experience__price">{e.price}</p>
-              </article>
-            ))}
+        <section className="mx-cta">
+          <div className="mx-wrap">
+            <p className="mx-eyebrow">Riadé</p>
+            <h2 className="mx-h2">L'art de vivre, à votre rythme.</h2>
+            <Link to="/destinations" className="mx-btn">Découvrir les maisons</Link>
           </div>
-        </div>
-      </section>
-
-      <section className="cta-band">
-        <div className="container cta-band__inner">
-          <h2>L'art de vivre, à votre rythme.</h2>
-          <Link
-            to="/destinations"
-            className={buttonClass({ variant: 'light', size: 'lg' })}
-          >
-            Découvrir les maisons
-          </Link>
-        </div>
-      </section>
+        </section>
+      </div>
     </>
   )
 }

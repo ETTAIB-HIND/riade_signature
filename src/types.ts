@@ -105,7 +105,7 @@ export interface Pricing {
 
 
 // Données de démonstration pour les demandes de services et partenariats.
-export type TransportService = 'airport' | 'driver' | 'intercity' | 'excursion'
+export type TransportService = 'airport' | 'driver' | 'private_driver' | 'intercity' | 'excursion'
 export interface TransportRequest {
   id: string
   service: TransportService
